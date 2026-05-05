@@ -1,0 +1,24 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.env
+*.egg-info/
+
+# Node
+node_modules/
+dist/
+.next/
+
+# System
+.DS_Store
+Thumbs.db
+
+# Uploads and screenshots (personal data)
+backend/uploads/
+backend/screenshots/
+
+# Database
+*.db
+*.sqlite

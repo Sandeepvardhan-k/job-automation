@@ -1,0 +1,48 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "FastAPI Server",
+      "type": "python",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": ["main:app", "--reload", "--port", "8000"],
+      "cwd": "${workspaceFolder}/backend",
+      "envFile": "${workspaceFolder}/backend/.env",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Celery Worker",
+      "type": "python",
+      "request": "launch",
+      "module": "celery",
+      "args": ["-A", "core.celery_app", "worker", "--loglevel=info", "--concurrency=2"],
+      "cwd": "${workspaceFolder}/backend",
+      "envFile": "${workspaceFolder}/backend/.env",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Celery Beat Scheduler",
+      "type": "python",
+      "request": "launch",
+      "module": "celery",
+      "args": ["-A", "core.celery_app", "beat", "--loglevel=info"],
+      "cwd": "${workspaceFolder}/backend",
+      "envFile": "${workspaceFolder}/backend/.env",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Quick Start Check",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/quick_start.py",
+      "console": "integratedTerminal"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Full System",
+      "configurations": ["FastAPI Server", "Celery Worker", "Celery Beat Scheduler"]
+    }
+  ]
+}

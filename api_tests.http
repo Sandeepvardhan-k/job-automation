@@ -1,0 +1,163 @@
+### Job Automation System — API Test File
+### Use with VS Code REST Client extension (humao.rest-client)
+### Install: ext install humao.rest-client
+
+@baseUrl = http://localhost:8000
+@token = YOUR_TOKEN_HERE
+
+###
+### ─── 1. HEALTH CHECK ────────────────────────────────────────
+###
+GET {{baseUrl}}/health
+
+###
+### ─── 2. REGISTER ────────────────────────────────────────────
+###
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "SecurePass123!",
+  "full_name": "Ravi Kumar"
+}
+
+###
+### ─── 3. LOGIN ───────────────────────────────────────────────
+###
+# @name loginResponse
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "SecurePass123!"
+}
+
+###
+### ─── 4. UPDATE PROFILE ──────────────────────────────────────
+###
+PUT {{baseUrl}}/profile/
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "phone": "+91-9876543210",
+  "location": "Hyderabad, India",
+  "linkedin_url": "https://linkedin.com/in/ravikumar",
+  "github_url": "https://github.com/ravikumar",
+  "headline": "Senior Python Developer | FastAPI | AWS",
+  "summary": "5+ years building scalable backend systems with Python. Strong in REST APIs, microservices, and cloud infrastructure.",
+  "years_experience": 5,
+  "skills": ["Python", "FastAPI", "PostgreSQL", "Redis", "Docker", "AWS", "React"],
+  "education": [
+    {
+      "degree": "B.Tech Computer Science",
+      "institution": "IIT Hyderabad",
+      "year": 2019
+    }
+  ],
+  "experience": [
+    {
+      "title": "Senior Software Engineer",
+      "company": "TechCorp India",
+      "start_date": "2021-06",
+      "end_date": "Present",
+      "description": "Led backend team building microservices handling 1M+ requests/day"
+    },
+    {
+      "title": "Software Engineer",
+      "company": "StartupXYZ",
+      "start_date": "2019-07",
+      "end_date": "2021-05",
+      "description": "Built REST APIs and data pipelines using Python and FastAPI"
+    }
+  ]
+}
+
+###
+### ─── 5. SET JOB PREFERENCES ─────────────────────────────────
+###
+PUT {{baseUrl}}/profile/preferences
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "desired_roles": ["Python Developer", "Backend Engineer", "Software Engineer"],
+  "desired_locations": ["Hyderabad", "Bangalore", "Remote"],
+  "min_salary": 1200000,
+  "max_salary": 2500000,
+  "job_types": ["full-time", "remote"],
+  "excluded_companies": ["CompanyToAvoid"],
+  "min_match_score": 0.60,
+  "auto_apply_enabled": false,
+  "max_daily_applications": 10,
+  "sources": ["adzuna", "indeed"]
+}
+
+###
+### ─── 6. COLLECT JOBS ─────────────────────────────────────────
+###
+POST {{baseUrl}}/jobs/collect
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "force_refresh": false
+}
+
+###
+### ─── 7. GET MATCHED JOBS ────────────────────────────────────
+###
+GET {{baseUrl}}/jobs/matched?min_score=0.5&limit=20&refresh_scores=true
+Authorization: Bearer {{token}}
+
+###
+### ─── 8. GET RECENT JOBS (UNFILTERED) ────────────────────────
+###
+GET {{baseUrl}}/jobs/recent?days=3&limit=50
+Authorization: Bearer {{token}}
+
+###
+### ─── 9. SUBMIT APPLICATION (SEMI-AUTO) ──────────────────────
+###
+POST {{baseUrl}}/applications/submit
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "job_id": 1,
+  "mode": "semi-auto",
+  "custom_cover_letter": ""
+}
+
+###
+### ─── 10. LIST APPLICATIONS ──────────────────────────────────
+###
+GET {{baseUrl}}/applications/
+Authorization: Bearer {{token}}
+
+###
+### ─── 11. UPDATE APPLICATION STATUS ─────────────────────────
+###
+PATCH {{baseUrl}}/applications/1/status
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "status": "interview",
+  "notes": "Phone screen scheduled for Monday 10am",
+  "interview_date": "2025-06-02T10:00:00"
+}
+
+###
+### ─── 12. DASHBOARD STATS ────────────────────────────────────
+###
+GET {{baseUrl}}/dashboard/stats
+Authorization: Bearer {{token}}
+
+###
+### ─── 13. LIST RESUMES ────────────────────────────────────────
+###
+GET {{baseUrl}}/profile/resumes
+Authorization: Bearer {{token}}
