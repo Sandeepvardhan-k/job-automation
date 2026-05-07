@@ -123,7 +123,7 @@ async def rank_jobs_for_user(user_id: int, db: AsyncSession, top_n: int = 50) ->
     if not profile or not prefs:
         return []
 
-    cutoff = datetime.now() - timedelta(days=settings.JOB_FRESHNESS_DAYS)
+    
     jobs_result = await db.execute(
         select(Job).where(
             and_(Job.is_active == True, Job.collected_at >= cutoff)

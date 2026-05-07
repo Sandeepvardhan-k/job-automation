@@ -338,7 +338,7 @@ export default function App() {
     try {
       const [s, j, a] = await Promise.all([
         api.get("/dashboard/stats").catch(() => null),
-        api.get("/jobs/matched?limit=30&min_score=0.3").catch(() => []),
+        api.get("/jobs/recent?days=7&limit=50").catch(() => []),
         api.get("/applications/").catch(() => []),
       ]);
       if (s) setStats(s);
