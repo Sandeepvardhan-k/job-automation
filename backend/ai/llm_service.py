@@ -10,7 +10,7 @@ from loguru import logger
 from tenacity import retry, stop_after_attempt, wait_exponential
 from core.config import settings
 
-GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent"
+GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"
 
 
 async def _call_gemini(prompt: str, max_tokens: int = 800) -> str:
